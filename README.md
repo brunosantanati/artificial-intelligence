@@ -27,6 +27,7 @@
 * [Gemini](https://gemini.google.com/) - Google's **multimodal AI assistant** and chatbot.
 * [ClaudeAI](https://claude.ai/) - A powerful, safety-focused **AI assistant** by Anthropic.
 * [DeepSeek](https://www.deepseek.com/en) - Company providing LLMs, including specialized models for **coding and math**. It has a chatbot too.
+* [Grok Bot](https://x.ai/bot) - **AI agent platform** designed to act as digital teammates that can execute real, end-to-end workflows
 * [Little Language Lessons](https://labs.google/lll/en) - A collection of learning **experiments built with Gemini**.
 * [NotebookLM](https://notebooklm.google.com) - A Google AI tool that acts as a personalized **research assistant**, grounded in user's documents.
 * [CursorAI](https://www.cursor.com/) - An **AI-powered code editor (IDE)** designed for developer productivity.
