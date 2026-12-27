@@ -3,8 +3,12 @@ import urllib.error
 import re
 import html
 import os
+import boto3
 import subprocess
 from datetime import datetime, timezone, timedelta
+
+SNS_TOPIC_ARN = os.environ.get("SNS_TOPIC_ARN")
+AWS_REGION = os.environ.get("AWS_REGION", "us-east-2")
 
 # Quantos dias para trás você quer buscar (ex: 180 dias = ~6 meses)
 DAYS_BACK = 180
@@ -68,6 +72,18 @@ def parse_posts(page_html):
         })
     return posts
 
+def send_via_sns(subject, message):
+    encoded = message.encode("utf-8")
+    if len(encoded) > 250_000:
+        message = encoded[:250_000].decode("utf-8", errors="ignore") + "\n\n[...Truncado pelo limite de 256 KB do SNS]"
+
+    sns = boto3.client("sns", region_name=AWS_REGION)
+    response = sns.publish(
+        TopicArn=SNS_TOPIC_ARN,
+        Subject=subject[:100],
+        Message=message
+    )
+    print(f"E-mail enviado via SNS! MessageId: {response['MessageId']}")
 
 def main():
     all_posts = []
@@ -124,6 +140,13 @@ def main():
             f.write(f"   {p['link']}\n\n")
 
     print(f"\nConcluído! {len(all_posts)} posts salvos em: {OUTPUT_FILE}\n")
+    
+    if all_posts:
+        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+            report_text = f.read()
+        subject = f"Inside.java Histórico ({DAYS_BACK}d) - {len(all_posts)} posts"
+        send_via_sns(subject, report_text)
+
 
     # Executa cat no arquivo gerado para exibir o conteúdo no terminal
     subprocess.run(["cat", OUTPUT_FILE], check=False)
