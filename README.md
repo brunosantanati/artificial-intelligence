@@ -27,6 +27,7 @@
 * [Gemini](https://gemini.google.com/) - Google's **multimodal AI assistant** and chatbot.
 * [ClaudeAI](https://claude.ai/) - A powerful, safety-focused **AI assistant** by Anthropic.
 * [DeepSeek](https://www.deepseek.com/en) - Company providing LLMs, including specialized models for **coding and math**. It has a chatbot too.
+* [Grok Bot](https://x.ai/bot) - **AI agent platform** designed to act as digital teammates that can execute real, end-to-end workflows
 * [Little Language Lessons](https://labs.google/lll/en) - A collection of learning **experiments built with Gemini**.
 * [NotebookLM](https://notebooklm.google.com) - A Google AI tool that acts as a personalized **research assistant**, grounded in user's documents.
 * [CursorAI](https://www.cursor.com/) - An **AI-powered code editor (IDE)** designed for developer productivity.
@@ -105,6 +106,13 @@
 * [Keyword Tool IO](https://keywordtool.io/) - An **online keyword research tool** that generates hundreds of long-tail keyword suggestions from Google Autocomplete for multiple platforms.
 * [Social Blade](https://socialblade.com/) - A **social media analytics tool** that tracks user statistics, growth, and estimated earnings across platforms like YouTube, Twitch, and TikTok.
 * [Flourish Studio](https://flourish.studio/) - A **data visualization tool** that creates and animates **interactive charts, graphs, and maps** from uploaded datasets.
+* [ViewStats](https://www.viewstats.com/info) - Know what will go viral before you hit record. Track trends, analyze competitors and A/B tests, find outlier videos, and see what thumbnails are popular in your niche—all powered by real-time YouTube data and in one platform
+* ffmpeg - Trim videos & Extract audio from video:
+```
+sudo apt  install ffmpeg
+ffmpeg -ss 00:00:03 -to 00:00:12 -i mj-first-moonwalk.mp4 -c copy video_cortado.mp4
+ffmpeg -i video.mp4 -vn -acodec libmp3lame -q:a 2 audio.mp3
+```
 
 ### Videos
 * [I Analyzed My Finance With Local LLMs](https://youtu.be/h_GTxRFYETY?si=jyL-aRR6_-2rNxsh)  
